@@ -8,28 +8,16 @@ import { TooltipProvider } from './components/ui/tooltip';
 import { Toaster as Sonner, Toaster } from "./components/ui/sonner"; 
 import DefaultLayout from "./auth-pages/layout/DefaultLayout";
 //import Requests from "./auth-pages/forms/manage-forms";
-import Reports from "./auth-pages/reports/reports";
-import Settings from "./auth-pages/settings/settings";
 import AppContextProvider from "./context/AppContext";
 import { setupAxiosInterceptors } from "./utils/axiosConfig";
 import { useEffect } from "react";
-import Log from "./auth-pages/activity-log/log";
-import Accounts from "./auth-pages/accounts/accounts";
 import SignUp from "./public/sign-up";
-import ManageForms from "./auth-pages/forms/manage-forms";
-import UserForms from "./auth-pages/forms/user-forms";
-import FormDetail from "./auth-pages/forms/form-detail";
-import UserRecords from "./auth-pages/user-records/user-records";
-import MedgemmaAi from "./public/medgemma-ai";
-import Registration from "./auth-pages/registration/registration";
-import Vendors from "./auth-pages/vendors/vendors";
-import RequestPage from "./public/manage-requests/request-page";
-import Requests from "./auth-pages/procurement-requests/requests";
-import Folders from "./auth-pages/folders/folders";
-import Activities from "./auth-pages/activities/activities";
-import SystemSettings from "./auth-pages/settings/system-settings";
-import Trackers from "./auth-pages/activities/trackers";
 import Clientids from "./auth-pages/clientids/clientids";
+import Settings from "./auth-pages/settings/settings";
+import Configuration from "./auth-pages/system-configuration/configuration";
+import ManageTemplates from "./auth-pages/appraisal/manage-templates";
+import Schedule from "./auth-pages/schedule/schedule";
+import Appraisal from "./auth-pages/appraisal/appraisal";
 
 function App() {
 
@@ -41,7 +29,7 @@ function App() {
           localStorage.removeItem('auth_token');
           localStorage.removeItem('auth_user');
           window.location.href = '/';
-          alert('Your session has expired. Please log in again.');
+          //alert('Your session has expired. Please log in again.');
       });
   }, []);
 
@@ -50,20 +38,24 @@ function App() {
       <AppContextProvider>
         <ThemeToggle />
         <div className='w-full'>
-          <TooltipProvider>
-            <Router>
+            <TooltipProvider>
+              <Router>
               <Routes>
-                <Route exact path="/" element={<Login />} />
-                <Route exact path="/signup" element={<SignUp />} />
-                <Route element={<ProtectedRoute><DefaultLayout /></ProtectedRoute>}>
-                    <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-                    <Route path="/clientids" element={<ProtectedRoute><Clientids /></ProtectedRoute>} />
-                    <Route path="/settings" element={<ProtectedRoute><SystemSettings /></ProtectedRoute>} />
-                  </Route>
-              </Routes>
-            </Router>
-            <Sonner position="top-right" />
-          </TooltipProvider>
+                    <Route exact path="/" element={<Login />} />
+                    <Route exact path="/signup" element={<SignUp />} />
+                    <Route element={<ProtectedRoute><DefaultLayout /></ProtectedRoute>}>
+                        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+                        <Route path="/clientids" element={<ProtectedRoute><Clientids /></ProtectedRoute>} />
+                        <Route path="/profile-settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
+                        <Route path="/system-configuration" element={<ProtectedRoute><Configuration /></ProtectedRoute>} />
+                        <Route path="/templates" element={<ProtectedRoute><ManageTemplates /></ProtectedRoute>} />
+                        <Route path="/schedule" element={<ProtectedRoute><Schedule /></ProtectedRoute>} />
+                        <Route path="/appraisal" element={<ProtectedRoute><Appraisal /></ProtectedRoute>} />
+                      </Route>
+                  </Routes>
+              </Router>
+              <Sonner position="top-right" />
+            </TooltipProvider>
         </div>
       </AppContextProvider>
     </QueryClientProvider>

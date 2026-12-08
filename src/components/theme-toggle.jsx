@@ -65,42 +65,7 @@ const ThemeToggle = () => {
                     isDark ? 
                     <Sun size={18} className="cursor-pointer" onClick={() => toggleTheme()} /> : 
                     <Moon size={18} className="cursor-pointer" onClick={() => toggleTheme()} />}
-            {
-                user &&
-                <>
-                <span className='hidden md:flex text-muted-foreground/30'>|</span>
-                <CircleUserRound 
-                    className='w-5 h-5 cursor-pointer text-muted-foreground hover:text-muted-foreground/50' 
-                    onClick={() => toggleShowconfig()}
-                />
-                </>
-            }
-            </div>
-            {
-                showconfig &&
-                    <div className='w-1/2 md:w-1/6 fixed top-9 z-50 right-4 min-h-48 rounded-l-xl shadow-md bg-background border dark:border-muted-foreground/50'>
-                    <h1 className='px-4 py-2 border-b border-muted-background dark:border-muted-foreground/50'>Account settings</h1>
-                    <div className='grid gap-0 p-2'>
-                        <Dialog>
-                            <DialogTrigger asChild>
-                                <div className='flex items-center gap-2 p-2 hover:bg-foreground/10 border-b border-muted-background/20 dark:border-muted-foreground/20 cursor-pointer'>
-                                    <LockKeyhole className='w-4 h-4' />
-                                    <span>Password update</span>
-                                </div>
-                            </DialogTrigger>
-                            <DialogContent>
-                                <DialogTitle>Update password</DialogTitle>
-                                <PasswordUpdate />
-                            </DialogContent>
-                        </Dialog>
-                        <div className='flex items-center gap-2 p-2 hover:bg-foreground/10 cursor-pointer'>
-                            <CircleUserRound className='w-4 h-4' />
-                            <span>Profile</span>
-                        </div>
-                    </div>
-                </div>
-            }
-            
+            </div>            
         </div>
     )
 }

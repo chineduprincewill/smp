@@ -108,7 +108,7 @@ export const logout = async () => {
 
 export const signup = async (fullname, email, password, confirm_password) => {
   const API_BASE = import.meta.env.VITE_BASE_URL || "https://api.example.com"; // update to your backend
-  const url = `${API_BASE}/signup`;
+  const url = `${API_BASE}/register`;
 
   try {
     const response = await axios.post(

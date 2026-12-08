@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Checkbox } from '../components/ui/checkbox';
@@ -15,7 +15,6 @@ import UidregMobile from './uidreg-mobile';
 const Login = () => {
     const navigate = useNavigate();
     const { login, isLoading, isAuthenticated } = useAuth();
-    const downloadRef = useRef(null);
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -107,7 +106,7 @@ const Login = () => {
                             </div>
                         )}
                         {/* Form */}
-                        <form onSubmit={handleSubmit} className="space-y-5">
+                        <form onSubmit={handleSubmit} className="grid gap-4">
                             {/* Email input */}
                             <div className="space-y-2">
                                 <Label htmlFor="email" className="text-sm font-medium">
@@ -204,7 +203,7 @@ const Login = () => {
                         </div>
 
                         {/* Sign up link */}
-                        <p className="hidden my-6 text-center text-sm text-muted-foreground">
+                        <p className="my-6 text-center text-sm text-muted-foreground">
                         Don't have an account?{" "}
                         <Link to="/signup" className="font-semibold text-primary hover:text-primary/80 transition">
                             Sign up
@@ -225,10 +224,7 @@ const Login = () => {
                     </div>
                 </div>
             </div>
-            <div ref={downloadRef}>
-                <UidregMobile />
-            </div>
-            <div className='w-full hidden md:block fixed top-0 h-screen m-0 bg-[url("/assets/bg.png")] bg-contain opacity-10 dark:opacity-10'></div>
+            <div className='w-full hidden md:block fixed top-0 h-screen m-0 bg-[url("/assets/hero4.png")] bg-contain opacity-20 dark:opacity-20'></div>
         </div>
     );
 }

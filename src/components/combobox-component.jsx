@@ -20,7 +20,7 @@ import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "./ui/dialog"
 import NewActivityType from "../auth-pages/activities/new-activity-type"
 
 
-const ComboboxComponent = ({ comboOptions, value, setValue, placeholder, resource }) => {
+const ComboboxComponent = ({ comboOptions, value, setValue, placeholder, resource, size }) => {
     const [open, setOpen] = useState(false)
     //const [value, setValue] = useState("")
   
@@ -32,7 +32,7 @@ const ComboboxComponent = ({ comboOptions, value, setValue, placeholder, resourc
             variant="outline"
             role="combobox"
             aria-expanded={open}
-            className="w-full md:max-w-max flex items-center justify-between bg-input border-border focus:ring-2 focus:ring-primary/30 focus:border-primary transition rounded-none"
+            className={`flex items-center justify-between ${!size && 'h-14'} bg-input border-border focus:ring-2 focus:ring-primary/30 focus:border-primary transition rounded-2xl`}
           >
             {value
               ? comboOptions.find((cmb) => cmb.title === value)?.title
@@ -40,23 +40,16 @@ const ComboboxComponent = ({ comboOptions, value, setValue, placeholder, resourc
             <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-full md:max-w-max p-0">
-          <Command>
+        <PopoverContent className="w-[320px] p-0">
+          <Command 
+              className="w-full"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') e.preventDefault()
+              }}
+          >
             <CommandInput placeholder="Search..." />
             <CommandEmpty className="flex items-center justify-between p-4">
                 <span>No record found.</span>
-            {
-                resource && resource !== 'fiscal year' &&
-                <Dialog>
-                  <DialogTrigger asChild>
-                    <Plus className="w-6 h-6 cursor-pointer" />
-                  </DialogTrigger>
-                  <DialogContent>
-                    <DialogTitle>New {resource}</DialogTitle>
-                    <NewActivityType type={resource} />
-                  </DialogContent>
-                </Dialog>
-            }
             </CommandEmpty>
             <CommandList>
               <CommandGroup>
@@ -64,6 +57,7 @@ const ComboboxComponent = ({ comboOptions, value, setValue, placeholder, resourc
                   <CommandItem
                     key={cmb.title}
                     value={cmb.title}
+                    onMouseDown={(e) => e.preventDefault()}
                     onSelect={(currentValue) => {
                       setValue(currentValue === value ? "" : currentValue)
                       setOpen(false)

@@ -95,6 +95,16 @@ export const bgColor = (stat) => {
             return 'bg-green-600';
         case 'Completed':
             return 'bg-blue-600 dark:bg-blue-300';
+        case 'Does not meet expectations':
+            return 'bg-red-600/30 dark:bg-red-600/70'
+        case 'Partially meets expectations':
+            return 'bg-orange-600/30 dark:bg-orange-600/70'
+        case 'Fully meets expectations':
+            return 'bg-accent/30 dark:bg-accent/70'
+        case 'Exceeds expectations':
+            return 'bg-purple-600/30 dark:bg-purple-600/70'
+        case 'Exceptional':
+            return 'bg-green-600/30 dark:bg-green-600/70'
         default:
             return 'bg-red-500';
     }
@@ -375,4 +385,78 @@ export const ucfirst = (str) => {
 
 export const uniqueValues = (arr, key) => {
     return [...new Set(arr.map(item => item[key]))].map(title => ({ title }));
+}
+
+const toDateInputValue = (value) => {
+    if (!value) return ''
+    // Handles "2023-12-04 00:00:00", "2023-12-04T00:00:00Z", "2023-12-04"
+    const date = new Date(String(value).replace(' ', 'T'))
+    if (isNaN(date.getTime())) return ''
+    return date.toISOString().slice(0, 10)   // "YYYY-MM-DD"
+}
+
+/**
+ * Calculate the time elapsed since a given date, in years and months.
+ *
+ * @param {string|Date} date - the past date (string or Date object)
+ * @returns {{ years: number, months: number, totalMonths: number, isFuture: boolean } | null}
+ */
+const timeSince = (date) => {
+    const past = date instanceof Date ? date : new Date(date)
+    if (isNaN(past.getTime())) return null
+  
+    const now = new Date()
+  
+    // Future date → no elapsed time
+    if (past > now) {
+      return { years: 0, months: 0, totalMonths: 0, isFuture: true }
+    }
+  
+    let years = now.getFullYear() - past.getFullYear()
+    let months = now.getMonth() - past.getMonth()
+  
+    // Borrow a year if the month hasn't been reached yet
+    if (months < 0) {
+      years -= 1
+      months += 12
+    }
+  
+    // If the day-of-month hasn't been reached this month, subtract one month
+    if (now.getDate() < past.getDate()) {
+      months -= 1
+      if (months < 0) {
+        years -= 1
+        months += 12
+      }
+    }
+  
+    return {
+      years,
+      months,
+      totalMonths: years * 12 + months,
+      isFuture: false,
+    }
+}
+
+export const timeSinceLabel = (date) => {
+    const r = timeSince(date)
+    if (!r) return 'Invalid date'
+    if (r.isFuture) return 'In the future'
+  
+    const parts = []
+    if (r.years > 0) parts.push(`${r.years} year${r.years !== 1 ? 's' : ''}`)
+    if (r.months > 0) parts.push(`${r.months} month${r.months !== 1 ? 's' : ''}`)
+  
+    // Both zero → less than a month
+    if (parts.length === 0) return 'Less than a month'
+  
+    return parts.join(', ')
+}
+
+export const todayLocalISO = () => {
+    const d = new Date()
+    const year = d.getFullYear()
+    const month = String(d.getMonth() + 1).padStart(2, '0')
+    const day = String(d.getDate()).padStart(2, '0')
+    return `${year}-${month}-${day}`
 }

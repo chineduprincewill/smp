@@ -7,10 +7,12 @@ import { formatErrors } from '../../utils/functions'
 import { toast } from 'sonner'
 import { updatePassword } from '../../utils/users'
 import { useAuth } from '../../hooks/useAuth'
+import { useNavigate } from 'react-router-dom'
 
 const PasswordUpdate = () => {
 
     const { token, user } = useContext(AppContext);
+    const navigate = useNavigate();
     const [current_password, setCurrent_password] = useState('');
     const [new_password, setNew_password] = useState('');
     const [confirm_password, setConfirm_password] = useState('');
@@ -52,13 +54,15 @@ const PasswordUpdate = () => {
             className: "!bg-green-700 !text-white !border-white !font-bold",
             descriptionClassName: "!text-green-700",
         });
-
-        setTimeout(() => handleLogout(), 3000);
-        //handleLogout();
+        setSuccess();
+        localStorage.removeItem('auth_token')
+        localStorage.removeItem('auth_user')
+        setTimeout(() => navigate('/'), 3000)
     }
 
     return (
-        <form onSubmit={handleUpdate} className='w-full grid gap-4'>
+        <form onSubmit={handleUpdate} className='w-full md:w-1/3 grid gap-6'>
+            <h1 className='text-xl font-extralight'>Password update</h1>
             {/* Error Message */}
             {error && (
                 <div className="mb-6 p-3 bg-destructive/10 border border-destructive/20 rounded-lg">
@@ -76,7 +80,7 @@ const PasswordUpdate = () => {
                     type="password"
                     placeholder="Enter current password."
                     onChange={(e) => setCurrent_password(e.target.value)} // Updates the state on selection
-                    className="w-full bg-input h-11 !rounded-none"
+                    className="h-14 bg-input border-border focus:ring-2 focus:ring-primary/30 focus:border-primary transition rounded-2xl"
                     required
                 />
             </div>
@@ -86,7 +90,7 @@ const PasswordUpdate = () => {
                     type="password"
                     placeholder="Enter new password."
                     onChange={(e) => setNew_password(e.target.value)} // Updates the state on selection
-                    className="w-full bg-input h-11 !rounded-none"
+                    className="h-14 bg-input border-border focus:ring-2 focus:ring-primary/30 focus:border-primary transition rounded-2xl"
                     required
                 />
             </div>
@@ -96,14 +100,14 @@ const PasswordUpdate = () => {
                     type="password"
                     placeholder="Confirm password."
                     onChange={(e) => setConfirm_password(e.target.value)} // Updates the state on selection
-                    className="w-full bg-input h-11 !rounded-none"
+                    className="h-14 bg-input border-border focus:ring-2 focus:ring-primary/30 focus:border-primary transition rounded-2xl"
                     required
                 />
             </div>
             <Button
                 type="submit"
                 disabled={updating}
-                className="w-full h-14 bg-blue-950 hover:bg-blue-950/80 dark:bg-gray-200 dark:hover:bg-gray-300 font-semibold transition disabled:opacity-70 rounded-none"
+                className="w-full h-14 bg-gradient-to-br from-accent to-brand hover:from-accent/70 hover:to-brand/70 font-semibold transition disabled:opacity-70 rounded-2xl"
             >
                 {updating ? (
                 <span className="flex items-center gap-2">

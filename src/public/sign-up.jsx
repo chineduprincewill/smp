@@ -85,16 +85,16 @@ const SignUp = () => {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="min-h-screen grid aurora">
             <div className="w-full z-30 grid grid-cols-1 lg:grid-cols-2 min-h-screen">
                 {/* Left Banner */}
                 <LeftBanner />
 
                 {/* Right Form */}
-                <div className="bg-gray-100 dark:bg-blue-950 flex flex-col items-center justify-center p-3 sm:p-4 lg:p-6">
+                <div className="flex flex-col items-center justify-center p-6 sm:p-8 lg:p-12">
                     <div className="w-full max-w-lg">
                         <div className="mb-8">
-                        <h1 className="text-3xl font-boldmb-2">Sign Up</h1>
+                        <h1 className="text-3xl font-bold mb-2">Sign Up</h1>
                         <p className="text-muted-foreground">Enter your credentials to create your account</p>
                         </div>
                         {/* Error Message */}
@@ -109,102 +109,108 @@ const SignUp = () => {
                             </div>
                         )}
                         {/* Form */}
-                        <form onSubmit={handleSubmit} className="space-y-5">
-                            <div className="w-full space-y-2">
-                                <Label htmlFor="email" className="text-sm font-medium text-foreground">
-                                Full name
-                                </Label>
-                                <Input
-                                id="fullname"
-                                type="text"
-                                placeholder="John Doe"
-                                value={fullname}
-                                onChange={(e) => setFullname(e.target.value)}
-                                className="h-14 bg-input border-border rounded-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
-                                required
-                                />
-                            </div>
-                            {/* Email input */}
-                            <div className="w-full space-y-2">
-                                <Label htmlFor="email" className="text-sm font-medium text-foreground">
-                                Email address
-                                </Label>
-                                <Input
-                                id="email"
-                                type="email"
-                                placeholder="you@example.com"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                className="h-14 bg-input border-border rounded-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
-                                required
-                                />
-                            </div>
-                            {/* Password input */}
-                            <div className="w-full space-y-2">
-                                <Label htmlFor="password" className="text-sm font-medium text-foreground">
-                                Password
-                                </Label>
-                                <div className='w-full flex items-center gap-0'>
+                        <form onSubmit={handleSubmit} className="grid gap-4">
+                            <div className='grid md:flex md:items-center md:justify-between gap-4'>
+                                <div className="w-full space-y-2">
+                                    <Label htmlFor="email" className="text-sm font-medium text-foreground">
+                                    Full name
+                                    </Label>
                                     <Input
-                                        id="password"
-                                        type={eyeopen ? 'text' : 'password'}
-                                        placeholder="••••••••"
-                                        value={password}
-                                        onChange={(e) => setPassword(e.target.value)}
-                                        className="h-14 bg-input border-border rounded-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
-                                        required
+                                    id="fullname"
+                                    type="text"
+                                    placeholder="John Doe"
+                                    value={fullname}
+                                    onChange={(e) => setFullname(e.target.value)}
+                                    className="h-14 bg-input border-border focus:ring-2 focus:ring-primary/30 focus:border-primary transition rounded-2xl"
+                                    required
                                     />
-                                    <div className='flex items-center bg-input h-14 pr-2'>
-                                    {
-                                        eyeopen ? 
-                                            <Eye 
-                                                className='cursor-pointer'
-                                                onClick={() => setEyeopen(false)}
-                                            /> :
-                                            <EyeOff
-                                                className='cursor-pointer'
-                                                onClick={() => setEyeopen(true)}
-                                            />  
-                                    }
-                                    </div>
+                                </div>
+                                {/* Email input */}
+                                <div className="w-full space-y-2">
+                                    <Label htmlFor="email" className="text-sm font-medium text-foreground">
+                                    Email address
+                                    </Label>
+                                    <Input
+                                    id="email"
+                                    type="email"
+                                    placeholder="you@example.com"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    className="h-14 bg-input border-border focus:ring-2 focus:ring-primary/30 focus:border-primary transition rounded-2xl"
+                                    required
+                                    />
                                 </div>
                             </div>
 
-                            {/* Confirm Password input */}
-                            <div className="w-full space-y-2">
-                                <Label htmlFor="password" className="text-sm font-medium text-foreground">
-                                Confirm password
-                                </Label>
-                                <div className='w-full flex items-center gap-0'>
-                                    <Input
-                                        id="confirm_password"
-                                        type={eyeopen2 ? 'text' : 'password'}
-                                        placeholder="••••••••"
-                                        value={confirm_password}
-                                        onChange={(e) => setConfirm_password(e.target.value)}
-                                        className="h-14 bg-input border-border rounded-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
-                                        required
-                                    />
-                                    <div className='flex items-center bg-input h-14 pr-2'>
-                                    {
-                                        eyeopen2 ? 
-                                            <Eye 
-                                                className='cursor-pointer'
-                                                onClick={() => setEyeopen2(false)}
-                                            /> :
-                                            <EyeOff
-                                                className='cursor-pointer'
-                                                onClick={() => setEyeopen2(true)}
-                                            />  
-                                    }
+                            {/* Password input */}
+                            <div className='grid md:flex md:items-center md:justify-between gap-4'>
+                                <div className="w-full space-y-2">
+                                    <Label htmlFor="password" className="text-sm font-medium text-foreground">
+                                    Password
+                                    </Label>
+                                    <div className='w-full flex items-center gap-0'>
+                                        <Input
+                                            id="password"
+                                            type={eyeopen ? 'text' : 'password'}
+                                            placeholder="••••••••"
+                                            value={password}
+                                            onChange={(e) => setPassword(e.target.value)}
+                                            className="h-14 bg-input border-border focus:ring-2 focus:ring-primary/30 focus:border-primary transition rounded-l-2xl rounded-r-none"
+                                            required
+                                        />
+                                        <div className='flex items-center bg-input h-14 pr-2 rounded-r-2xl'>
+                                        {
+                                            eyeopen ? 
+                                                <Eye 
+                                                    className='cursor-pointer'
+                                                    onClick={() => setEyeopen(false)}
+                                                /> :
+                                                <EyeOff
+                                                    className='cursor-pointer'
+                                                    onClick={() => setEyeopen(true)}
+                                                />  
+                                        }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Confirm Password input */}
+                                <div className="w-full space-y-2">
+                                    <Label htmlFor="password" className="text-sm font-medium text-foreground">
+                                    Confirm password
+                                    </Label>
+                                    <div className='w-full flex items-center gap-0'>
+                                        <Input
+                                            id="confirm_password"
+                                            type={eyeopen2 ? 'text' : 'password'}
+                                            placeholder="••••••••"
+                                            value={confirm_password}
+                                            onChange={(e) => setConfirm_password(e.target.value)}
+                                            className="h-14 bg-input border-border focus:ring-2 focus:ring-primary/30 focus:border-primary transition rounded-l-2xl rounded-r-none"
+                                            required
+                                        />
+                                        <div className='flex items-center bg-input h-14 pr-2 rounded-r-2xl'>
+                                        {
+                                            eyeopen2 ? 
+                                                <Eye 
+                                                    className='cursor-pointer'
+                                                    onClick={() => setEyeopen2(false)}
+                                                /> :
+                                                <EyeOff
+                                                    className='cursor-pointer'
+                                                    onClick={() => setEyeopen2(true)}
+                                                />  
+                                        }
+                                        </div>
                                     </div>
                                 </div>
                             </div>
+                            
                             {/* Sign in button */}
                             <Button
                                 type="submit"
                                 disabled={isLoading}
-                                className="w-full h-14 bg-blue-950 hover:bg-blue-950/80 dark:bg-gray-200 dark:hover:bg-gray-300 font-semibold rounded-none transition disabled:opacity-70"
+                                className="w-full h-14 bg-gradient-to-br from-accent to-brand hover:from-accent/70 hover:to-brand/70 font-semibold transition disabled:opacity-70 rounded-2xl"
                             >
                                 {isLoading ? (
                                 <span className="flex items-center gap-2">
@@ -267,6 +273,7 @@ const SignUp = () => {
                     </div>
                 </div>
             </div>
+            <div className='w-full hidden md:block fixed top-0 h-screen m-0 bg-[url("/assets/hero4.png")] bg-contain opacity-20 dark:opacity-20'></div>
         </div>
     )
 }

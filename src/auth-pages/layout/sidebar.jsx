@@ -4,34 +4,20 @@ import { cn } from "@/lib/utils";
 import {
   LayoutDashboard,
   Settings,
-  Users,
   FileText,
-  BarChart3,
   ChevronLeft,
   ChevronRight,
   X,
-  CirclePile,
-  MessageSquareText,
   LogOut,
-  Logs,
-  User2Icon,
-  FileCog,
-  Database,
-  Server,
   User2,
-  User,
-  BriefcaseBusiness,
-  DatabaseZap,
-  FolderOpen,
-  Activity,
-  Cog,
-  IdCard,
+  Award,
+  Calendar,
+  UserPen,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "../../hooks/useAuth";
 import { AppContext } from "../../context/AppContext";
-import { NavLinks } from "./nav-links";
-import Logo from "../../components/logo";
+import AppLogo from "../../components/app-logo";
 
 const Sidebar = ({ isOpen, onClose, isCollapsed, onCollapsedChange }) => {
 
@@ -43,17 +29,42 @@ const Sidebar = ({ isOpen, onClose, isCollapsed, onCollapsedChange }) => {
     //console.log(JSON.parse(user)?.directorate)
     const userdata = user && JSON.parse(user);
 
-    const adminNavItems = [
-        { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-        { href: "/clientids", label: "Client IDs", icon: IdCard },
-        { href: "/settings", label: "Settings", icon: Cog },
-    ];
+    const getNavItems = (role) => {
+        switch (role) {
+          case "admin":
+            return [
+              { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+              { href: "/appraisal", label: "Appraisal", icon: Award },
+              { href: "/templates", label: "Manage templates", icon: FileText },
+              { href: "/schedule", label: "Schedule appraisal", icon: Calendar },
+              { href: "/profile-settings", label: "Profile settings", icon: UserPen },
+              { href: "/system-configuration", label: "App configuration", icon: Settings },
+            ];
+          case "hr":
+            return [
+              { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+              { href: "/appraisal", label: "Appraisal", icon: Award },
+              { href: "/templates", label: "Manage templates", icon: FileText },
+              { href: "/schedule", label: "Schedule appraisal", icon: Calendar },
+              { href: "/profile-settings", label: "Profile settings", icon: UserPen },
+              { href: "/system-configuration", label: "App configuration", icon: Settings },
+            ];
+          case "staff":
+            return [
+              { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+              { href: "/appraisal", label: "Appraisal", icon: Award },
+              { href: "/profile-settings", label: "Profile settings", icon: UserPen },
+            ];
+          default:
+            // Fallback for missing/unknown role
+            return [
+              { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+              { href: "/profile-settings", label: "Profile settings", icon: UserPen },
+            ];
+        }
+    };
 
-    const staffNavItems = [
-        { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    ];
-
-    const navItems = userdata?.role === 'admin' ? adminNavItems : staffNavItems;
+    const navItems = getNavItems(userdata?.role);
 
     const isActive = (href) => location.pathname === href;
 
@@ -90,9 +101,7 @@ const Sidebar = ({ isOpen, onClose, isCollapsed, onCollapsedChange }) => {
             {/* Header */}
             <div className="flex items-center justify-between p-4 h-16 border-b border-border">
             {!isCollapsed && (
-                <div className="flex items-center gap-2">
-                    <Logo size={40} />
-                </div>
+                <AppLogo />
             )}
             <div className="flex items-center gap-2">
                 <Button
@@ -155,25 +164,6 @@ const Sidebar = ({ isOpen, onClose, isCollapsed, onCollapsedChange }) => {
                     </Link>
                     );
                 })}
-                {
-                    user && JSON.parse(user)?.directorate === 'APIN' &&
-                        <Link
-                            key={9}
-                            to='/activity-log'
-                            onClick={onClose}
-                            className={cn(
-                            "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
-                            "hover:bg-muted",
-                            location.pathname === '/activity-log' 
-                                ? "bg-primary/10 text-primary"
-                                : "text-muted-foreground hover:text-foreground"
-                            )}
-                            title={isCollapsed ? 'Activity log' : undefined}
-                        >
-                            <Logs className="w-5 h-5 flex-shrink-0" />
-                            {!isCollapsed && <span>Activity log</span>}
-                        </Link>
-                }
             </nav>
 
             {/* Spacer */}

@@ -5,6 +5,7 @@ import Header from './header'
 import { Outlet } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import { cn } from "@/lib/utils"
+import AuthWatcher from '../layout/auth-watcher'
 
 const DefaultLayout = () => {
 
@@ -38,9 +39,12 @@ const DefaultLayout = () => {
             <Header user={user && user} />
   
             {/* Content */}
-            <div className='aurora min-h-[90vh] '>
-                <Outlet />
+            <div className='aurora min-h-[90vh] z-20'>
+                <AuthWatcher>
+                    <Outlet /> 
+                </AuthWatcher>
             </div>
+            <div className='w-full hidden md:block fixed top-0 h-screen m-0 bg-[url("/assets/hero4.png")] bg-contain opacity-10 dark:opacity-10'></div>
         </main>
       </div>
     )

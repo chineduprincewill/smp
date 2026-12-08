@@ -30,6 +30,126 @@ export const fetchUsers = async ( token, setUsers, setError, setLoading ) => {
     setLoading(false);
 }
 
+export const getSupervisors = async ( token, setSupervisors, setError, setLoading ) => {
+
+    setLoading(true);
+    try{
+        //console.log(token)
+        const response  = await axios.get(`${API_BASE}/supervisors`,
+            {
+                headers: { 
+                    'Accept' : 'application/json', 
+                    'Content-Type' : 'application/json',
+                    'Authorization' : `Bearer ${token}` 
+                }
+            }
+        );    
+        console.log(response.data);
+        setSupervisors(response.data);
+    }
+    catch (err) {
+        if (!err?.response) {
+            setError('No Response from Server');
+        } else {
+            console.log(err.response.data);
+            setError(err.response.data);
+        }
+    }
+
+    setLoading(false);
+}
+
+export const getUserinfo = async ( token, data, setUserinfo, setError, setLoading ) => {
+
+    setLoading(true);
+    try{
+        //console.log(token)
+        const response  = await axios.post(`${API_BASE}/userinfo`,
+            data,
+            {
+                headers: { 
+                    'Accept' : 'application/json', 
+                    'Content-Type' : 'application/json',
+                    'Authorization' : `Bearer ${token}` 
+                }
+            }
+        );    
+        console.log(response.data);
+        setUserinfo(response.data);
+    }
+    catch (err) {
+        if (!err?.response) {
+            setError('No Response from Server');
+        } else {
+            console.log(err.response.data);
+            setError(err.response.data);
+        }
+    }
+
+    setLoading(false);
+}
+
+export const getUserinfoByEmail = async ( token, data, setUserinfo, setError, setLoading ) => {
+
+    setLoading(true);
+    try{
+        //console.log(token)
+        const response  = await axios.post(`${API_BASE}/userinfo-by-email`,
+            data,
+            {
+                headers: { 
+                    'Accept' : 'application/json', 
+                    'Content-Type' : 'application/json',
+                    'Authorization' : `Bearer ${token}` 
+                }
+            }
+        );    
+        console.log(response.data);
+        setUserinfo(response.data);
+    }
+    catch (err) {
+        if (!err?.response) {
+            setError('No Response from Server');
+        } else {
+            console.log(err.response.data);
+            setError(err.response.data);
+        }
+    }
+
+    setLoading(false);
+}
+
+export const updateUserProfile = async ( token, data, setSuccess, setError, setLoading ) => {
+
+    setLoading(true);
+    try{
+        //console.log(token)
+        const response  = await axios.post(`${API_BASE}/profile`,
+            data,
+            {
+                headers: { 
+                    'Accept' : 'application/json', 
+                    'Content-Type' : 'application/json',
+                    'Authorization' : `Bearer ${token}` 
+                }
+            }
+        );    
+        console.log(response.data);
+        setSuccess(response.data);
+    }
+    catch (err) {
+        if (!err?.response) {
+            setError('No Response from Server');
+        } else {
+            console.log(err.response.data);
+            setError(err.response.data);
+        }
+    }
+
+    setLoading(false);
+}
+
+
 /**export const fetchOrgData = async ( token, setData, setError, setLoading ) => {
 
     setLoading(true);
@@ -323,7 +443,7 @@ export const updatePassword = async (token, data, setSuccess, setError, setUpdat
         if (!token || typeof token !== "string") {
             throw new Error("missing_token");
         }
-        const response = await axios.post(`${API_BASE}/update-password`, data, {
+        const response = await axios.post(`${API_BASE}/password`, data, {
             headers: {
                 Accept: "application/json",
                 // Remove Content-Type for GET — may trigger preflight unnecessarily
